@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>word-puzzle-builder</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <form id="add-word-form">
+      <label for="new-word">
+        Word:
+        <input type="text" name="new-word" id="new-word" />
+      </label>
+      <button type="submit">Add</button>
+    </form>
+    <div id="word-container"></div>
+
+    <script type="module" src="/src/word-search.ts"></script>
+  </body>
+</html>
