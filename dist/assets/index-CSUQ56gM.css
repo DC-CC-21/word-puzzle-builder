@@ -1,0 +1,1 @@
+body{flex-direction:column;display:flex}#word-container{gap:.1em;width:fit-content;display:grid}.letter{aspect-ratio:1;background-color:#ff00000e;justify-content:center;align-items:center;width:fit-content;height:auto;padding:.25em;font-size:large;display:flex}
