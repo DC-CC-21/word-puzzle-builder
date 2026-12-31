@@ -3,7 +3,7 @@ function createLetter(text: string, id: string) {
   const element = document.createElement("span");
   element.id = id;
   element.classList.add("letter");
-  element.innerHTML = text;
+  element.innerHTML = text.trim() ? text : LETTERS[rand(LETTERS.length)];
   container.appendChild(element);
 }
 
@@ -40,14 +40,17 @@ function placeWord(grid: string[][], word: string) {
     });
 
     if (fits) {
-      [...word].forEach((character, idx) => {
+      const positions = [...word].map((character, idx) => {
         const x = row + d_row * idx;
         const y = col + d_col * idx;
+
         grid[x][y] = character;
+        return { x, y };
       });
-      return true;
+      return positions;
     }
   }
+
   return false;
 }
 
@@ -68,8 +71,41 @@ function renderGrid(grid: string[][]) {
   );
 }
 
+function addToBank(meta: WordBankItem, index: number) {
+  if (!wordBankContainer) return;
+  const div = document.createElement("div");
+  div.classList.add("bank-item");
+
+  const span = document.createElement("span");
+  span.innerText = meta.word;
+
+  const button = document.createElement("button");
+  button.innerText = "X";
+  button.type = "button";
+
+  button.onclick = () => {
+    wordBank.splice(index, 1);
+    div.remove();
+    resizeGrid(grid.length);
+    renderGrid(grid);
+  };
+
+  div.appendChild(span);
+  div.appendChild(button);
+  wordBankContainer.appendChild(div);
+}
+
+function resizeGrid(size: number) {
+  grid = Array.from({ length: size }, () =>
+    Array.from({ length: 10 }, () => ""),
+  );
+  for (const word of wordBank) {
+    placeWord(grid, word.word);
+  }
+}
 const container = document.getElementById("word-container");
 const addWordForm = document.getElementById("add-word-form") as HTMLFormElement;
+const wordBankContainer = document.getElementById("word-bank");
 const DIRS = [
   // HORIZONTAL
   [1, 0], // right
@@ -85,22 +121,42 @@ const DIRS = [
   [-1, 1], // down-left
   [1, 1], // down-right
 ];
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const rand = (n: number) => ~~(Math.random() * n);
-const grid = Array.from({ length: 10 }, () =>
+let grid = Array.from({ length: 10 }, () =>
   Array.from({ length: 10 }, () => ""),
 );
-const wordBank: string[] = [];
+
+type WordBankItem = {
+  word: string;
+  id: string;
+  status: "ok" | "failed";
+  positions: { x: number; y: number }[];
+};
+const wordBank: WordBankItem[] = [];
 renderGrid(grid);
 
-addWordForm.addEventListener("click", (e) => {
+addWordForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.currentTarget as HTMLFormElement;
   const formData = new FormData(form);
-  const newWord = formData.get("new-word") as string;
+  let newWord = formData.get("new-word") as string;
   if (!newWord.trim()) return;
+  newWord = newWord.toUpperCase();
 
   form.reset();
   form.focus();
-  placeWord(grid, newWord);
+
+  const wordMeta: WordBankItem = {
+    word: newWord,
+    id: crypto.randomUUID(),
+    status: "ok",
+    positions: [],
+  };
+  const result = placeWord(grid, newWord.replaceAll(" ", "").toUpperCase());
+  if (!result) return;
+  else wordMeta.positions = result;
+  wordBank.push(wordMeta);
+  addToBank(wordMeta, wordBank.length - 1);
   renderGrid(grid);
 });
