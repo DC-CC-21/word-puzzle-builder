@@ -4,20 +4,28 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/word-puzzle-builder/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>word-puzzle-builder</title>
-    <script type="module" crossorigin src="/word-puzzle-builder/assets/index-UAGqpkls.js"></script>
-    <link rel="stylesheet" crossorigin href="/word-puzzle-builder/assets/index-CaKM4AKW.css">
+    <title>word-puzzle-builder</title>
+    <script type="module" crossorigin src="/word-puzzle-builder/assets/index-BuWrOtUq.js"></script>
+    <link rel="stylesheet" crossorigin href="/word-puzzle-builder/assets/index-CzfcdiCE.css">
   </head>
   <body>
     <form id="add-word-form">
+      <h2>Word Search Builder</h2>
       <label for="new-word">
-        Word:
+        Word
         <input type="text" name="new-word" id="new-word" />
       </label>
+      <label for="grid-size">
+        Grid Size
+        <input type="range" name="grid-size" id="grid-size" min="5" max="20" step="1"/>
+      </label>
+
       <button type="submit">Add</button>
     </form>
-    <div id="word-container"></div>
-    <div id="word-bank"></div>
-
+    <div id="puzzle">
+      <div id="word-container"></div>
+      <div id="word-bank"></div>
+    </div>
+
   </body>
 </html>

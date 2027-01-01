@@ -1,27 +1,105 @@
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
 }
+
+:root {
+  --background: #f5f3ed;
+  --surface: #ffffff;
+  --surface-hover: #f0eee7;
+
+  --primary: #557765;
+  --primary-hover: #456452;
+  --primary-muted: #edf1e8;
+
+  --secondary: #b47755;
+  --secondary-muted: #f7ede5;
+
+  --text: #34483c;
+  --text-secondary: #899187;
+
+  --border: #e5e2d9;
+  --focus: #91a997;
+
+  --success: #648b68;
+  --warning: #c28b4d;
+  --error: #c66d61;
+}
+
+html {
+  background-color: var(--background);
+}
+
 body {
   display: flex;
   flex-direction: column;
-  width: fit-content;
   gap: 0.5em;
+  padding: 0.25em;
+}
+
+label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5em;
+}
+input {
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.26);
+  padding: 0.25em;
+}
+
+form button {
+  background-color: var(--primary);
+  padding: 0.5em 2em;
+  border-radius: 10px;
+  border: none;
+  width: fit-content;
+}
+
+#add-word-form {
+  background-color: var(--surface);
+  border-radius: 15px;
+  padding: 0.5em;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+#puzzle {
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  background-color: var(--surface);
+  margin: auto;
+  width: 100%;
+  padding: 0.5em;
+  border-radius: 15px;
 }
 
 #word-container {
   display: grid;
   width: fit-content;
-  gap: 0.1em;
+  height: auto;
+  aspect-ratio: 1/1;
+  gap: 0.1rem;
   border: 1px solid rgba(0, 0, 0, 0.26);
   border-radius: 10px;
-  padding: 0.1em;
-  margin-top: 1em;
+  padding: 0.1rem;
+  margin-top: 1rem;
+  font-size: large;
+  margin: auto;
+  overflow: auto;
+  max-width: 100%;
 }
 
 .letter {
-  width: fit-content;
+  width: 100%;
   height: auto;
-  font-size: large;
   aspect-ratio: 1/1;
   padding: 0.25em;
   display: flex;
@@ -63,4 +141,10 @@ body {
   border-radius: 5px;
   border: none;
   aspect-ratio: 1/1;
+  padding: 0.25em;
+  width: auto;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

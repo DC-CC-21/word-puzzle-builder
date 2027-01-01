@@ -97,7 +97,7 @@ function addToBank(meta: WordBankItem, index: number) {
 
 function resizeGrid(size: number) {
   grid = Array.from({ length: size }, () =>
-    Array.from({ length: 10 }, () => ""),
+    Array.from({ length: size }, () => ""),
   );
   for (const word of wordBank) {
     placeWord(grid, word.word);
@@ -105,6 +105,7 @@ function resizeGrid(size: number) {
 }
 const container = document.getElementById("word-container");
 const addWordForm = document.getElementById("add-word-form") as HTMLFormElement;
+const gridSizeEl = document.getElementById("grid-size") as HTMLInputElement;
 const wordBankContainer = document.getElementById("word-bank");
 const DIRS = [
   // HORIZONTAL
@@ -158,5 +159,13 @@ addWordForm.addEventListener("submit", (e) => {
   else wordMeta.positions = result;
   wordBank.push(wordMeta);
   addToBank(wordMeta, wordBank.length - 1);
+  renderGrid(grid);
+});
+
+gridSizeEl.addEventListener("input", (e) => {
+  const size = (e.currentTarget as HTMLInputElement).value;
+  console.log(size);
+
+  resizeGrid(+size);
   renderGrid(grid);
 });
